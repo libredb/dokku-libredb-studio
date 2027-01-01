@@ -19,7 +19,7 @@ dokku libredb-studio:install
 
 `plugin:install` needs a running Docker daemon, because its install trigger creates the `libredb-studio` network.
 
-`libredb-studio:install` creates the app `libredb-studio`, deploys `ghcr.io/libredb/libredb-studio:0.18.0`, connects every existing service and prints the admin email and a generated password.
+`libredb-studio:install` creates the app `libredb-studio`, deploys `ghcr.io/libredb/libredb-studio:2.9.0`, connects every existing service and prints the admin email and a generated password.
 Read it again with `dokku config:get libredb-studio ADMIN_PASSWORD`.
 Studio 0.18.0 and later store that login in their own data on their first start, and take the admin password from the app's environment only then, so change it in Studio after that.
 The plugin keeps the login of the first install in `/var/lib/dokku/data/libredb-studio/login.env`, so a later `libredb-studio:install`, after `dokku apps:destroy libredb-studio` for example, signs in with the same login and prints it again.
@@ -47,7 +47,7 @@ libredb-studio:uninstall                  # Detaches every datastore service fro
 
 `libredb-studio:install` flags:
 
-- `--image <image>`: the Studio image to deploy (default: `ghcr.io/libredb/libredb-studio:0.18.0`)
+- `--image <image>`: the Studio image to deploy (default: `ghcr.io/libredb/libredb-studio:2.9.0`)
 - `--admin-email <email>`: the admin login (default: `admin@libredb.local`)
 - `--allow-http`: set `AUTH_COOKIE_SECURE=false`, for a trusted network without TLS
 
